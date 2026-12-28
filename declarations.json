@@ -1,0 +1,525 @@
+{
+ "schema_version": 1,
+ "introduction": "The table lists 67 of the main theorems, with their relation to the source. The pages on [MartingaleLimit](MartingaleLimit.md), [LongRunVariance](LongRunVariance.md), [FunctionalLimit](FunctionalLimit.md), [StrongMixing](StrongMixing.md), [InfinitelyDivisible](InfinitelyDivisible.md), and [NormalApproximation](NormalApproximation.md) list all files and say what is not covered. “Generalization” and “Variant” describe the statement, not a claim that the result is new.",
+ "sections": [
+  {
+   "title": "Central limit theorems for martingales",
+   "results": [
+    {
+     "title": "Principle of conditioning, stable form",
+     "source": "Jakubowski (1986)",
+     "declaration": "MartingaleLimit.tendsto_integral_mul_prod_of_condExp",
+     "file": "MartingaleLimit/Conditioning.lean",
+     "relation": "Generalization: the limit of the products of conditional expectations can be random, and the convergence is stable."
+    },
+    {
+     "title": "Lévy’s continuity theorem for stable convergence",
+     "source": "Häusler and Luschgy (2015)",
+     "declaration": "MartingaleLimit.stableTendsto_iff_charFun",
+     "file": "MartingaleLimit/StableLimit.lean",
+     "relation": "For a limit kernel on a finite-dimensional inner product space."
+    },
+    {
+     "title": "Stable central limit theorem for vector martingale differences, with a random limit covariance",
+     "source": "Hall and Heyde (1980), Theorem 3.2 and Corollary 3.1",
+     "declaration": "MartingaleLimit.stableTendsto_of_condLindebergL1",
+     "file": "MartingaleLimit/MartingaleCLT.lean",
+     "relation": "Variant: no second moments, a conditional `L¹` Lindeberg condition, and convergence relative to the limit σ-field instead of nested filtrations."
+    },
+    {
+     "title": "Central limit theorem with nested filtrations",
+     "source": "Hall and Heyde (1980), Theorem 3.2",
+     "declaration": "MartingaleLimit.tendsto_setIntegral_cexp_of_nested",
+     "file": "MartingaleLimit/HallHeyde.lean",
+     "relation": "The theorem in the form of characteristic functions on events."
+    },
+    {
+     "title": "Central limit theorem for rows on different probability spaces",
+     "source": "Classical",
+     "declaration": "MartingaleLimit.tendstoInDistribution_sum_of_condLindeberg",
+     "file": "MartingaleLimit/VaryingSpaces.lean",
+     "relation": "Constant limit variance."
+    },
+    {
+     "title": "Stable functional central limit theorem in `C([0, 1], E)` with random clocks",
+     "source": "Häusler and Luschgy (2015), Theorem 7.1",
+     "declaration": "MartingaleLimit.stableTendsto_of_stopping",
+     "file": "MartingaleLimit/FunctionalCLT.lean",
+     "relation": "Generalization to vectors and to clocks that are stopping times. The Gaussian limit kernel is an argument of the theorem."
+    },
+    {
+     "title": "Functional central limit theorem with a random variance process and Brownian limit",
+     "source": "Häusler and Luschgy (2015), Theorem 7.1",
+     "declaration": "MartingaleLimit.exists_stableTendsto_timeChange_of_nested_condLindeberg",
+     "file": "MartingaleLimit/FunctionalBrownian.lean",
+     "relation": "On `[0, 1]`, for real martingale differences, with nested filtrations and general clocks."
+    },
+    {
+     "title": "Self-normalized functional central limit theorem",
+     "source": "Hall and Heyde (1980), Theorem 4.1",
+     "declaration": "MartingaleLimit.stableTendsto_selfNormalizedPath_martingale",
+     "file": "MartingaleLimit/SelfNormalizedMartingale.lean",
+     "relation": "Stable convergence, for any deterministic norming that is eventually positive."
+    },
+    {
+     "title": "Rate of convergence in the martingale central limit theorem",
+     "source": "Heyde and Brown (1970); Hall and Heyde (1980), Theorem 3.9",
+     "declaration": "MartingaleLimit.abs_measureReal_sum_le_sub_normalCDF_le",
+     "file": "MartingaleLimit/MartingaleRate.lean",
+     "relation": "The uniform form, for moments of order `2 < p ≤ 4`, with a different proof."
+    }
+   ]
+  },
+  {
+   "title": "Inequalities for martingales",
+   "results": [
+    {
+     "title": "Freedman’s inequality, uniform in time",
+     "source": "Freedman (1975)",
+     "declaration": "MartingaleLimit.measureReal_exists_ge_le_freedman",
+     "file": "MartingaleLimit/Exponential.lean",
+     "relation": "Increments bounded above only."
+    },
+    {
+     "title": "Self-normalized Gaussian tail bound for every square-integrable martingale",
+     "source": "Howard, Ramdas, McAuliffe, and Sekhon (2020)",
+     "declaration": "MartingaleLimit.measureReal_exists_ge_le_selfNormalized",
+     "file": "MartingaleLimit/Exponential.lean",
+     "relation": "Uniform in time."
+    },
+    {
+     "title": "Confidence sequence by the method of mixtures",
+     "source": "Howard, Ramdas, McAuliffe, and Sekhon (2020)",
+     "declaration": "MartingaleLimit.measureReal_exists_sqrt_le_abs_selfNormalized",
+     "file": "MartingaleLimit/ConfidenceSequence.lean",
+     "relation": "For every square-integrable martingale."
+    },
+    {
+     "title": "Burkholder–Rosenthal inequality",
+     "source": "Hall and Heyde (1980), Theorem 2.12, for the upper bound with `p ≥ 2`",
+     "declaration": "MartingaleLimit.lintegral_iSup_rpow_le_burkholder",
+     "file": "MartingaleLimit/Rosenthal.lean",
+     "relation": "Generalization to every real `p > 0`, on an infinite horizon."
+    },
+    {
+     "title": "Von Bahr–Esseen inequality",
+     "source": "Davidson (2021), Theorem 16.23",
+     "declaration": "MartingaleLimit.integral_abs_sum_rpow_le",
+     "file": "MartingaleLimit/VonBahrEsseen.lean",
+     "relation": "The theorem for `0 < p ≤ 2`."
+    }
+   ]
+  },
+  {
+   "title": "Laws of large numbers and of the iterated logarithm",
+   "results": [
+    {
+     "title": "Strong law with random norming",
+     "source": "Hall and Heyde (1980), Theorem 2.18, (2.17)",
+     "declaration": "MartingaleLimit.ae_tendsto_div_of_bddAbove_compensator_rpow",
+     "file": "MartingaleLimit/StrongLaw.lean",
+     "relation": "The normalized increments are assumed to have integrable `p`-th powers; see the [notes](MartingaleLimit.md#errors-found-in-hall-and-heyde-1980)."
+    },
+    {
+     "title": "Strong law for martingales in `Lᵖ`, `p ≥ 2`",
+     "source": "Chow (1967)",
+     "declaration": "MartingaleLimit.ae_tendsto_div_of_summable_rpow",
+     "file": "MartingaleLimit/StrongLaw.lean",
+     "relation": "The theorem for the norming `n`."
+    },
+    {
+     "title": "Birkhoff’s ergodic theorem, without ergodicity",
+     "source": "Davidson (2021), Theorem 14.4",
+     "declaration": "MartingaleLimit.ae_tendsto_birkhoffAverage_condExp",
+     "file": "MartingaleLimit/Ergodic/Birkhoff.lean",
+     "relation": "For a measure-preserving map of a finite measure space."
+    },
+    {
+     "title": "Law of the iterated logarithm for martingales",
+     "source": "Stout (1970)",
+     "declaration": "MartingaleLimit.ae_limsup_iteratedLog_eq_one",
+     "file": "MartingaleLimit/IteratedLogLower.lean",
+     "relation": "On the event where Stout’s condition holds."
+    },
+    {
+     "title": "Upper bound of the law of the iterated logarithm for every square-integrable martingale",
+     "source": "Exponential bounds as in Howard, Ramdas, McAuliffe, and Sekhon (2020)",
+     "declaration": "MartingaleLimit.ae_eventually_abs_le_iteratedLog_selfNormalized",
+     "file": "MartingaleLimit/IteratedLog.lean",
+     "relation": "The clock is a third of the sum of squares plus two thirds of the sum of conditional variances."
+    },
+    {
+     "title": "Functional law of the iterated logarithm for martingales",
+     "source": "Strassen (1964) and Stout (1970)",
+     "declaration": "MartingaleLimit.ae_functional_iteratedLog",
+     "file": "MartingaleLimit/FunctionalLIL.lean",
+     "relation": "Under Stout’s condition with a random predictable bound, proved without a Skorokhod embedding."
+    },
+    {
+     "title": "Strassen’s functional law of the iterated logarithm",
+     "source": "Strassen (1964)",
+     "declaration": "MartingaleLimit.ae_functional_iteratedLog_of_iid",
+     "file": "MartingaleLimit/StrassenLIL.lean",
+     "relation": "Independent and identically distributed variables with finite variance."
+    }
+   ]
+  },
+  {
+   "title": "Stationary sequences",
+   "results": [
+    {
+     "title": "Martingale approximation under the Maxwell–Woodroofe condition",
+     "source": "Maxwell and Woodroofe (2000); Peligrad and Utev (2005)",
+     "declaration": "MartingaleLimit.exists_isMartingaleApprox",
+     "file": "MartingaleLimit/StationaryApprox.lean",
+     "relation": "Uniform over the partial sums."
+    },
+    {
+     "title": "Stable functional central limit theorem without ergodicity",
+     "source": "Peligrad and Utev (2005), Theorem 1.1",
+     "declaration": "MartingaleLimit.exists_stableTendsto_of_maxwellWoodroofe",
+     "file": "MartingaleLimit/StationaryVariance.lean",
+     "relation": "Stable convergence relative to the full σ-field, with the random variance identified."
+    },
+    {
+     "title": "The same theorem for functions of the past of a stationary process",
+     "source": "Peligrad and Utev (2005), Theorem 1.1",
+     "declaration": "MartingaleLimit.exists_stableTendsto_of_stationary",
+     "file": "MartingaleLimit/StationaryProcess.lean",
+     "relation": "On any probability space."
+    }
+   ]
+  },
+  {
+   "title": "Long-run variance estimation",
+   "results": [
+    {
+     "title": "Consistency of every admissible weighting scheme from laws of large numbers at fixed lags",
+     "source": "de Jong and Davidson (2000)",
+     "declaration": "LongRunVariance.ShortRange.tendstoInProb_sub_of_lag",
+     "file": "LongRunVariance/Consistency.lean",
+     "relation": "Generalization: dependence enters only through `ShortRange` and the fixed lags, and the limit can be random."
+    },
+    {
+     "title": "Consistency of kernel (HAC) estimators under near-epoch dependence",
+     "source": "de Jong and Davidson (2000), Theorem 2.1",
+     "declaration": "LongRunVariance.IsLagKernel.tendstoInProb_nearEpoch",
+     "file": "LongRunVariance/KernelClass.lean",
+     "relation": "The whole kernel class of the paper, under strong mixing and not φ-mixing, with estimated scores. The proof avoids a [gap](LongRunVariance.md#a-gap-in-de-jong-and-davidson-2000) in the paper."
+    },
+    {
+     "title": "The same with a data-dependent bandwidth",
+     "source": "de Jong and Davidson (2000), Theorem 2.3",
+     "declaration": "LongRunVariance.IsRegularLagWindow.tendstoInProb_nearEpoch",
+     "file": "LongRunVariance/NearEpoch.lean",
+     "relation": "Different conditions on the kernel; see the [notes](LongRunVariance.md)."
+    },
+    {
+     "title": "Consistency under Hannan’s condition, without ergodicity",
+     "source": "de Jong and Davidson (2000), for the estimator",
+     "declaration": "LongRunVariance.exists_longRunVariance_of_hannan",
+     "file": "LongRunVariance/Stationary.lean",
+     "relation": "The long-run variance is random in general."
+    },
+    {
+     "title": "Feasible Wald statistics",
+     "source": "Standard",
+     "declaration": "LongRunVariance.ShortRange.tendstoInProb_wald_kernel",
+     "file": "LongRunVariance/Studentize.lean",
+     "relation": "The feasible statistic is close to the infeasible one."
+    }
+   ]
+  },
+  {
+   "title": "Functional limit theorems under dependence",
+   "results": [
+    {
+     "title": "Stable functional central limit theorem for arrays with martingale approximations",
+     "source": "Merlevède, Peligrad, and Utev (2019)",
+     "declaration": "FunctionalLimit.IsMartingaleApproxArray.stableTendsto",
+     "file": "FunctionalLimit/MartingaleApprox.lean",
+     "relation": "Variant: vectors, random variance processes, and a condition on Bartlett estimators."
+    },
+    {
+     "title": "Functional central limit theorem under near-epoch dependence",
+     "source": "Davidson (2021), Theorem 31.5",
+     "declaration": "FunctionalLimit.tendstoInDistribution_of_nearEpoch",
+     "file": "FunctionalLimit/NearEpoch.lean",
+     "relation": "Under strong mixing, with weaker conditions on the constants."
+    },
+    {
+     "title": "Functional central limit theorem under a nonstationary Maxwell–Woodroofe condition",
+     "source": "Merlevède, Peligrad, and Utev (2019), Theorem 3.1",
+     "declaration": "FunctionalLimit.IsMaxwellWoodroofe.stableTendsto",
+     "file": "FunctionalLimit/MaxwellWoodroofe.lean",
+     "relation": "Variant: neither theorem contains the other; see the [notes](FunctionalLimit.md)."
+    },
+    {
+     "title": "Functional central limit theorem for ρ-mixing arrays",
+     "source": "Merlevède, Peligrad, and Utev (2019), Theorem 4.1",
+     "declaration": "FunctionalLimit.IsRhoMixingArray.tendstoInDistribution_timeChange",
+     "file": "FunctionalLimit/RhoMixingFCLT.lean",
+     "relation": "The second moments have to be of the same order; see the [notes](FunctionalLimit.md)."
+    },
+    {
+     "title": "Functional central limit theorem under Hannan’s condition",
+     "source": "Classical",
+     "declaration": "FunctionalLimit.exists_stableTendsto_of_hannan",
+     "file": "FunctionalLimit/Stationary.lean",
+     "relation": "Stable convergence, without ergodicity or adaptedness."
+    },
+    {
+     "title": "Studentized functional central limit theorem",
+     "source": "Consequence of the two libraries",
+     "declaration": "LongRunVariance.ShortRange.tendstoInDistribution_studentized",
+     "file": "FunctionalLimit/Studentized.lean",
+     "relation": "Any admissible weighting scheme, such as a kernel estimator with bandwidth `o(n)`."
+    }
+   ]
+  },
+  {
+   "title": "Strong mixing",
+   "results": [
+    {
+     "title": "Rio’s covariance inequality",
+     "source": "Rio (2017), Theorem 1.1(a)",
+     "declaration": "StrongMixing.TailMixingLE.ofReal_abs_covariance_le",
+     "file": "StrongMixing/Covariance.lean",
+     "relation": "Mixing is needed only between the level sets of the two variables."
+    },
+    {
+     "title": "Central limit theorem of Doukhan, Massart, and Rio",
+     "source": "Doukhan, Massart, and Rio (1994)",
+     "declaration": "StrongMixing.tendstoInDistribution_sum_of_covarianceStationary",
+     "file": "StrongMixing/Sequence.lean",
+     "relation": "Equal distributions and stationary covariances replace strict stationarity."
+    },
+    {
+     "title": "Functional central limit theorem of Doukhan, Massart, and Rio",
+     "source": "Doukhan, Massart, and Rio (1994)",
+     "declaration": "StrongMixing.tendstoInDistribution_of_covarianceStationary",
+     "file": "StrongMixing/Sequence.lean",
+     "relation": "As above."
+    },
+    {
+     "title": "Central limit theorem for random vectors",
+     "source": "Rio (2017), Corollary 4.1",
+     "declaration": "StrongMixing.tendstoInDistribution_sum_multivariateGaussian",
+     "file": "StrongMixing/Vector.lean",
+     "relation": "As above, with the covariance matrix as a series."
+    },
+    {
+     "title": "Functional central limit theorem for strongly mixing arrays",
+     "source": "Rio (2017), Chapter 4",
+     "declaration": "StrongMixing.IsStrongMixingArray.tendstoInDistribution_timeChange",
+     "file": "StrongMixing/ArrayFCLT.lean",
+     "relation": "Variant: the functional form, for arrays whose variances are of the same order."
+    },
+    {
+     "title": "Maximal inequality for second moments",
+     "source": "Rio (2017), Theorem 3.1(b)",
+     "declaration": "StrongMixing.lintegral_iSup_sum_sq_le_of_mixing",
+     "file": "StrongMixing/Series.lean",
+     "relation": "A larger constant."
+    },
+    {
+     "title": "Strong law of large numbers with rates",
+     "source": "Rio (1995)",
+     "declaration": "StrongMixing.tendsto_sum_div_rpow_of_mixing",
+     "file": "StrongMixing/StrongLaw.lean",
+     "relation": "No stationarity."
+    },
+    {
+     "title": "Coupling with a variable independent of the past",
+     "source": "Rio (1995) for bounded variables; Peligrad (2002)",
+     "declaration": "StrongMixing.exists_coupling_of_levelMixing",
+     "file": "StrongMixing/Coupling.lean",
+     "relation": "For integrable variables, with a different construction; see the [notes](StrongMixing.md)."
+    },
+    {
+     "title": "Fuk–Nagaev inequality",
+     "source": "Rio (2017), Theorem 6.2",
+     "declaration": "StrongMixing.measure_exists_le_abs_sum_le_fukNagaev",
+     "file": "StrongMixing/FukNagaev.lean",
+     "relation": "Different constants."
+    },
+    {
+     "title": "Rosenthal-type moment inequality",
+     "source": "Rio (2017), Theorem 6.3",
+     "declaration": "StrongMixing.lintegral_iSup_rpow_le_of_mixing",
+     "file": "StrongMixing/Moments.lean",
+     "relation": "For every `p > 1` instead of `p > 2`."
+    },
+    {
+     "title": "Moments of partial sums at the boundary mixing rate",
+     "source": "Rio (2017), Corollary 6.1 and Remark 6.3",
+     "declaration": "StrongMixing.exists_forall_lintegral_iSup_rpow_le_of_rate",
+     "file": "StrongMixing/TruncatedLength.lean",
+     "relation": "For the maximum of the partial sums."
+    },
+    {
+     "title": "Bounded law of the iterated logarithm",
+     "source": "Rio (2017), Theorem 6.4",
+     "declaration": "StrongMixing.ae_eventually_abs_sum_le_of_mixing",
+     "file": "StrongMixing/BoundedLIL.lean",
+     "relation": "No stationarity, and the constant 22 instead of 8."
+    }
+   ]
+  },
+  {
+   "title": "Infinitely divisible and stable laws",
+   "results": [
+    {
+     "title": "Lévy–Khintchine representation: a law is infinitely divisible if and only if it has a Lévy triplet",
+     "source": "Gnedenko and Kolmogorov (1968), §18",
+     "declaration": "InfinitelyDivisible.isInfinitelyDivisible_iff",
+     "file": "InfinitelyDivisible/LimitTheorem.lean",
+     "relation": "On finite-dimensional inner product spaces."
+    },
+    {
+     "title": "Weak convergence of infinitely divisible laws is convergence of their triplets",
+     "source": "Gnedenko and Kolmogorov (1968)",
+     "declaration": "InfinitelyDivisible.HasLevyTriplet.tendsto_iff",
+     "file": "InfinitelyDivisible/Triplet.lean",
+     "relation": "On finite-dimensional inner product spaces, with a continuous truncation."
+    },
+    {
+     "title": "General limit theorem for null arrays of independent random vectors",
+     "source": "Gnedenko and Kolmogorov (1968), §25, and Kallenberg (2021), Theorem 7.14",
+     "declaration": "InfinitelyDivisible.tendstoInDistribution_sum_iff",
+     "file": "InfinitelyDivisible/LimitTheorem.lean",
+     "relation": "Generalization of the theorem on the line: random vectors, no moments, and rows on different probability spaces."
+    },
+    {
+     "title": "Stable laws and their triplets",
+     "source": "Gnedenko and Kolmogorov (1968)",
+     "declaration": "InfinitelyDivisible.isStable_iff",
+     "file": "InfinitelyDivisible/Stable.lean",
+     "relation": "On finite-dimensional inner product spaces."
+    },
+    {
+     "title": "Characteristic functions of stable laws, including index one",
+     "source": "Gnedenko and Kolmogorov (1968)",
+     "declaration": "InfinitelyDivisible.isStable_iff_charFun",
+     "file": "InfinitelyDivisible/StableCharFun.lean",
+     "relation": "In terms of the spectral measure, for random vectors."
+    },
+    {
+     "title": "Self-decomposable laws are the limits of normalized sums of independent variables",
+     "source": "Gnedenko and Kolmogorov (1968), §29, Theorem 1",
+     "declaration": "InfinitelyDivisible.isSelfDecomposable_iff_exists_sum",
+     "file": "InfinitelyDivisible/NormalizedSums.lean",
+     "relation": "For random vectors."
+    },
+    {
+     "title": "Domains of partial attraction",
+     "source": "Gnedenko and Kolmogorov (1968), §37",
+     "declaration": "InfinitelyDivisible.isInfinitelyDivisible_iff_exists_partiallyAttractedTo",
+     "file": "InfinitelyDivisible/PartialAttraction.lean",
+     "relation": "For random vectors. `exists_universal` in the same file is Doeblin’s universal law."
+    },
+    {
+     "title": "Symmetric self-decomposable laws are unimodal",
+     "source": "Gnedenko and Kolmogorov (1968), §32",
+     "declaration": "InfinitelyDivisible.IsSelfDecomposable.isUnimodal_of_symm",
+     "file": "InfinitelyDivisible/SymmetricUnimodal.lean",
+     "relation": "The symmetric case only. The book’s route to the general case is not valid; see [errors and gaps](NormalApproximation.md#errors-and-gaps-in-the-sources)."
+    }
+   ]
+  },
+  {
+   "title": "Domains of attraction and local limit theorems",
+   "results": [
+    {
+     "title": "Domains of attraction of stable laws with index below two",
+     "source": "Gnedenko and Kolmogorov (1968)",
+     "declaration": "InfinitelyDivisible.inDomainOfAttraction_iff_spectral",
+     "file": "InfinitelyDivisible/Spectral.lean",
+     "relation": "For random vectors, in terms of the radial tail and the spectral measure."
+    },
+    {
+     "title": "Domain of attraction of the Gaussian laws, with infinite variance allowed",
+     "source": "Gnedenko and Kolmogorov (1968)",
+     "declaration": "InfinitelyDivisible.inDomainOfAttraction_gaussian_iff",
+     "file": "InfinitelyDivisible/NormalAttraction.lean",
+     "relation": "For random vectors. `NormalReal` has the criterion on the line."
+    },
+    {
+     "title": "Stable central limit theorem for heavy tails",
+     "source": "Gnedenko and Kolmogorov (1968)",
+     "declaration": "InfinitelyDivisible.stable_clt_of_clippedMean",
+     "file": "InfinitelyDivisible/StableCLT.lean",
+     "relation": "For random vectors and every index in (0, 2), including one, with explicit norming and centering."
+    },
+    {
+     "title": "Lindeberg–Feller theorem",
+     "source": "Gnedenko and Kolmogorov (1968), §21",
+     "declaration": "InfinitelyDivisible.lindeberg_feller",
+     "file": "InfinitelyDivisible/SpecialLimits.lean",
+     "relation": "For random vectors."
+    },
+    {
+     "title": "Kolmogorov–Feller weak law of large numbers",
+     "source": "Gnedenko and Kolmogorov (1968), §§26 to 28",
+     "declaration": "InfinitelyDivisible.weak_law_iff",
+     "file": "InfinitelyDivisible/WeakLaw.lean",
+     "relation": "For random vectors."
+    },
+    {
+     "title": "Local limit theorem for densities",
+     "source": "Gnedenko and Kolmogorov (1968), §§46 and 50",
+     "declaration": "InfinitelyDivisible.AttractedTo.localLimit_iff",
+     "file": "InfinitelyDivisible/LocalLimit.lean",
+     "relation": "For random vectors and every stable limit that is not concentrated on a hyperplane."
+    },
+    {
+     "title": "Local limit theorem for lattice laws",
+     "source": "Gnedenko and Kolmogorov (1968), §§49 and 50",
+     "declaration": "InfinitelyDivisible.AttractedTo.latticeLocalLimit_iff",
+     "file": "InfinitelyDivisible/Lattice.lean",
+     "relation": "For random vectors, with the minimality of the lattice necessary and sufficient."
+    },
+    {
+     "title": "Convergence in total variation",
+     "source": "Prokhorov, for normal limits",
+     "declaration": "InfinitelyDivisible.AttractedTo.tendsto_tvDist_iff",
+     "file": "InfinitelyDivisible/TotalVariation.lean",
+     "relation": "For random vectors and every stable limit that is not concentrated on a hyperplane."
+    }
+   ]
+  },
+  {
+   "title": "Rates and expansions in the central limit theorem",
+   "results": [
+    {
+     "title": "Berry–Esseen theorem",
+     "source": "Gnedenko and Kolmogorov (1968), §40",
+     "declaration": "NormalApproximation.berryEsseen",
+     "file": "NormalApproximation/BerryEsseen.lean",
+     "relation": "For independent summands that need not be identically distributed, with constant 16, which is not optimal."
+    },
+    {
+     "title": "Edgeworth expansion of distribution functions",
+     "source": "Gnedenko and Kolmogorov (1968), §§41, 42, and 45",
+     "declaration": "NormalApproximation.edgeworth_iid",
+     "file": "NormalApproximation/EdgeworthIID.lean",
+     "relation": "To order `J` under a finite moment of order `J + 2` and a condition that Cramér’s condition implies. `edgeworth_one` is the first order, for every nonlattice law."
+    },
+    {
+     "title": "Edgeworth expansion of densities",
+     "source": "Gnedenko and Kolmogorov (1968), §47",
+     "declaration": "NormalApproximation.edgeworth_density_of_bounded",
+     "file": "NormalApproximation/EdgeworthLocal.lean",
+     "relation": "If some convolution power of the law has a bounded density."
+    },
+    {
+     "title": "Edgeworth expansion of lattice probabilities",
+     "source": "Gnedenko and Kolmogorov (1968), §51",
+     "declaration": "NormalApproximation.edgeworth_lattice",
+     "file": "NormalApproximation/EdgeworthLocal.lean",
+     "relation": "Uniform over the points of the lattice."
+    }
+   ]
+  }
+ ]
+}

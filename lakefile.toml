@@ -1,0 +1,46 @@
+name = "StochasticLimit"
+version = "0.1.0"
+description = "Limit theorems for martingales, dependent data, and sums of independent variables in Lean 4."
+license = "Apache-2.0"
+homepage = "https://github.com/kajitetsuya/lean-stochastic-limit"
+keywords = ["math", "probability", "statistics"]
+defaultTargets = ["MartingaleLimit", "LongRunVariance", "FunctionalLimit", "StrongMixing", "InfinitelyDivisible", "NormalApproximation"]
+allowNonModules = true
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "MartingaleLimit"
+
+[[lean_lib]]
+name = "LongRunVariance"
+
+[[lean_lib]]
+name = "LongRunVarianceExamples"
+
+[[lean_lib]]
+name = "FunctionalLimit"
+
+[[lean_lib]]
+name = "FunctionalLimitExamples"
+
+[[lean_lib]]
+name = "StrongMixing"
+
+[[lean_lib]]
+name = "StrongMixingExamples"
+
+[[lean_lib]]
+name = "InfinitelyDivisible"
+
+[[lean_lib]]
+name = "NormalApproximation"

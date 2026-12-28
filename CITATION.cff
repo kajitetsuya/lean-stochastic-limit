@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this library, please cite it as below."
+type: software
+title: "StochasticLimit: limit theorems for martingales, dependent data, and sums of independent variables in Lean 4"
+version: 0.1.0
+license: Apache-2.0
+repository-code: "https://github.com/kajitetsuya/lean-stochastic-limit"
+authors:
+  - family-names: Kaji
+    given-names: Tetsuya
+    website: "https://kajitetsuya.github.io/"
+abstract: "A Lean 4 package, built on Mathlib, with six libraries on limit theory: stable and functional limit theorems, inequalities, and laws of the iterated logarithm for martingales; kernel estimation of long-run variances; functional central limit theorems under near-epoch dependence, rho-mixing, and Maxwell-Woodroofe conditions; inequalities, coupling, and limit theorems under strong mixing; infinitely divisible and stable laws and their domains of attraction; and Berry-Esseen bounds and Edgeworth expansions."
